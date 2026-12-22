@@ -4,7 +4,7 @@
     @if ($headers->image)
         {{-- <a href="{{ $header->image->link }}">
 <header id="b-index" style="background-image: url({{ Storage::url($header->image->url) }}); background-repeat: no-repeat; background-position: center; background-size: cover;
-                    min-height: 100vh;">
+                    min-height: 600px;">
     <div class="container">
         <div class="cabecera-titular">
             <h1 class="source-bold">
@@ -58,7 +58,7 @@
     @else
         <header id="b-index"
             style="background-image: url(/img/banners/1-index.png); background-repeat: no-repeat; background-position: center; background-size: cover;
-                    min-height: 100vh;">
+                    min-height: 600px;">
             <div class="container">
                 <div class="cabecera-titular">
                     <h1 class="source-bold">

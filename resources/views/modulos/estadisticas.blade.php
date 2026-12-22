@@ -3,31 +3,12 @@
 @push('css')
 <link rel="stylesheet" href="{{asset('/css/modulos.css')}}">
 @endpush
-<header>
-    <div class="bg-estadisticas">
-     <div class="container">
-         <div class="cabecera-titular-3" >
-          <div class="row" style="padding-top: 4.5em">
-              <div class="col-lg-5 col-md-12 col-sm-12 m-auto" >
-                  <h1 class="source-bold" style="color: #fff">
-                     Indicadores de desempeño
-                     y Reportes
-                  </h1>
-                  <p class="source-regular">
-                    Conozca el comportamiento de su flota en un solo panel de control.
-                  </p>
-                  <a href="/contacto" class="btn btn-outline-light source-black">
-                      SOLICITAR DEMO
-                  </a>
-              </div>
-              <div class="col-lg-7 col-md-12 col-sm-12 imagen m-auto">
-                  <img src="/img/2023/mockups/estadisticas/1.png" class="img-fluid" alt="">
-              </div>
-          </div>
-         </div>
-      </div>
-    </div>
- </header>
+<x-header-modulo
+    fondo="bg-estadisticas"
+    titulo="Indicadores de desempeño y reportes"
+    texto="Conozca el comportamiento de su flota en un solo panel de control."
+    imagen="/img/2023/mockups/estadisticas/1.png"
+/>
  <section id="kanan-mobile">
      <div class="container-fluid">
          <div class="row pt-5">

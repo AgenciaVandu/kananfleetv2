@@ -66,7 +66,6 @@ class PageController extends Controller
             /* Mail::to('marencocode@gmail.com')->send(new NewClient($request));
             Mail::to('alvarbu@gmail.com')->send(new NewClient($request)); */
         }
-        /* Mail::to('ripmarenko@gmail.com')->send(new NewClient($request)); */
-        return back();
+        return redirect('/gracias-por-contactarnos');
     }
 }

@@ -3,30 +3,12 @@
 @push('css')
 <link rel="stylesheet" href="{{asset('/css/modulos.css')}}">
 @endpush
-<header>
-    <div class="bg-carta-porte">
-     <div class="container">
-         <div class="cabecera-titular-1">
-          <div class="row centro">
-              <div class="col-lg-5 col-md-12 col-sm-12 m-auto">
-                  <h1 class="source-bold">
-                    VIAJES / CARTA PORTE
-                  </h2>
-                  <p class="source-regular">
-                    Gestione eficientemente sus viajes, carta porte y liquidaciones.
-                  </p>
-                  <a href="/contacto" class="btn btn-outline-light source-black">
-                      SOLICITAR DEMO
-                  </a>
-              </div>
-              <div class="col-lg-7 col-md-12 col-sm-12 imagen m-auto">
-                  <img src="/img/2023/mockups/viajes/1.png" class="img-fluid" alt="">
-              </div>
-          </div>
-         </div>
-      </div>
-    </div>
- </header>
+<x-header-modulo
+    fondo="bg-carta-porte"
+    titulo="Viajes / Carta Porte"
+    texto="Gestione eficientemente sus viajes, carta porte y liquidaciones."
+    imagen="/img/2023/mockups/viajes/1.png"
+/>
  <section id="kanan-mobile">
      <div class="container-fluid">
          <div class="row pt-5">

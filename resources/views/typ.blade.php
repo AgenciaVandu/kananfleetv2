@@ -7,7 +7,7 @@
                 color: gray !important;
             }
          .header-typ {
-            min-height: 100vh;
+            min-height: 600px;
             display:flex;
             flex-direction: column;
             justify-content: center;

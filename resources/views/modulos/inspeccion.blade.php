@@ -3,31 +3,12 @@
 @push('css')
 <link rel="stylesheet" href="{{asset('/css/modulos.css')}}">
 @endpush
-<header>
-    <div class="bg-operadores">
-     <div class="container">
-         <div class="cabecera-titular-1">
-          <div class="row centro">
-              <div class="col-lg-5 col-md-12 col-sm-12 m-auto">
-                  <h1 class="source-bold">
-                      HOJA DE INSPECCIÓN / <br>
-                      CHECK LIST DIGITAL
-                  </h2>
-                  <p class="source-regular">
-                    Lleve un registro digital de la entrega y devolución de sus unidades.
-                  </p>
-                  <a href="/contacto" class="btn btn-outline-light source-black">
-                      SOLICITAR DEMO
-                  </a>
-              </div>
-              <div class="col-lg-7 col-md-12 col-sm-12 text-center imagen m-auto">
-                  <img src="{{asset ('/img/2023/mockups/hoja-de-inspeccion/1.png')}}" class="img-fluid" alt="">
-              </div>
-          </div>
-         </div>
-      </div>
-    </div>
- </header>
+<x-header-modulo
+    fondo="bg-operadores"
+    titulo="Hoja de inspección / <br>Check list digital"
+    texto="Lleve un registro digital de la entrega y devolución de sus unidades."
+    imagen="/img/2023/mockups/hoja-de-inspeccion/1.png"
+/>
  <section id="kanan-mobile">
      <div class="container-fluid">
          <div class="row pt-5">

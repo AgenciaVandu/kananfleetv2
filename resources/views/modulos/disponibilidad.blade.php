@@ -3,30 +3,12 @@
 @push('css')
 <link rel="stylesheet" href="{{asset('/css/modulos.css')}}">
 @endpush
-<header>
-    <div class="bg-disponibilidad">
-     <div class="container">
-         <div class="cabecera-titular-3">
-          <div class="row centro">
-              <div class="col-lg-5 col-md-12 col-sm-12 m-auto">
-                  <h2 class="source-bold panel-de">
-                    PANEL DE DISPONIBILIDAD
-                  </h2>
-                  <p class="source-regular">
-                    Conozca la disponibilidad de sus vehículos, activos y administre fácilmente su flotilla.
-                  </p>
-                  <a href="/contacto" class="btn btn-outline-light source-black">
-                      SOLICITAR DEMO
-                  </a>
-              </div>
-              <div class="col-lg-7 col-md-12 col-sm-12 imagen m-auto" style="padding-top: 3.5em; padding-bottom:1em;">
-                  <img src="/img/2023/mockups/disponibilidad/panel-1.png" class="img-fluid" alt="">
-              </div>
-          </div>
-         </div>
-      </div>
-    </div>
- </header>
+<x-header-modulo
+    fondo="bg-disponibilidad"
+    titulo="Panel de disponibilidad"
+    texto="Conozca la disponibilidad de sus vehículos, activos y administre fácilmente su flotilla."
+    imagen="/img/2023/mockups/disponibilidad/panel-1.png"
+/>
  <section id="kanan-mobile">
      <div class="container-fluid">
          <div class="row pt-5">

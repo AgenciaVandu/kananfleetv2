@@ -239,7 +239,7 @@ li {
 }
 .carousel-item .bannercarrusel {
     width: 100%;
-        min-height: 100vh;
+        min-height: 600px;
     object-fit: cover;
 
 }
@@ -479,3 +479,44 @@ footer {
 
 /*End carrusel*/
 
+
+/* Ancho del contenedor: Bootstrap 4 lo limita a 1140px y en pantallas grandes
+   quedaban márgenes laterales muy amplios. */
+@media (min-width: 1200px) {
+    .container {
+        max-width: min(1440px, 92vw);
+    }
+}
+
+/* Header del inicio: contenido centrado con flex.
+   El padding-top deja libre el espacio del menú fijo. */
+#b-index {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding-top: 90px;
+}
+#b-index .cabecera-titular {
+    padding-top: 0;
+}
+
+/* Carrusel del inicio (cuando hay banners cargados desde el admin):
+   600px de alto y el texto centrado con flex. */
+#carouselExampleCaptions .carousel-item img {
+    height: 600px;
+    object-fit: cover;
+}
+#carouselExampleCaptions .carousel-caption {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding-top: 90px;
+}

@@ -3,49 +3,49 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 600px;
 }
 .bg-mantenimiento {
     background-image: url(/img/banners/8-estadisticas.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 600px;
 }
 .bg-carta-porte {
     background-image: url(/img/banners/3-cartaporte.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 600px;
 }
 .bg-carta-porte {
     background-image: url(/img/banners/3-cartaporte.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 600px;
 }
 .bg-disponibilidad {
     background-image: url(/img/banners/7-disponibilidad.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 600px;
 }
 .bg-llantas {
     background-image: url(/img/banners/5-llantas.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 600px;
 }
 .bg-estadisticas {
     background-image: url(/img/banners/7-disponibilidad.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 600px;
 }
 .cabecera-titular-1 {
     padding-top: 10em;
@@ -163,7 +163,7 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 600px;
 }
 .bg-operadores .imagen,.bg-disponibilidad .imagen, .bg-estadisticas .imagen {
     text-align: right;
@@ -225,3 +225,109 @@
     font-size: 1.4em;
 }
 
+
+/* Headers de los módulos: contenido centrado con flex.
+   El padding-top deja libre el espacio del menú fijo. */
+.bg-mantenimiento,
+.bg-carta-porte,
+.bg-disponibilidad,
+.bg-llantas,
+.bg-estadisticas,
+.bg-operadores {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding-top: 90px;
+}
+.cabecera-titular-1 {
+    padding-top: 0;
+}
+@media (max-width:1000px) {
+    .cabecera-titular-1 {
+        padding-top: 0;
+    }
+}
+
+/* Imagen (mockup) de los headers: se limita su alto para que el header
+   se quede cerca de los 600px en lugar de crecer con la imagen. */
+.bg-carta-porte .imagen,
+.bg-disponibilidad .imagen,
+.bg-estadisticas .imagen,
+.bg-operadores .imagen {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+.bg-carta-porte .imagen img,
+.bg-disponibilidad .imagen img,
+.bg-estadisticas .imagen img,
+.bg-operadores .imagen img {
+    max-height: 460px;
+    width: auto;
+    max-width: 100%;
+}
+@media (max-width:1000px) {
+    .bg-carta-porte .imagen img,
+    .bg-disponibilidad .imagen img,
+    .bg-estadisticas .imagen img,
+    .bg-operadores .imagen img {
+        max-height: 300px;
+    }
+    .bg-carta-porte,
+    .bg-disponibilidad,
+    .bg-estadisticas,
+    .bg-operadores {
+        padding-bottom: 2em;
+    }
+}
+
+/* ===== Header estándar de los módulos (componente x-header-modulo) =====
+   Mismo alto, mismos tamaños de texto, botón e imagen en todas las páginas. */
+.hm {
+    min-height: 800px;
+    box-sizing: border-box;
+    padding: 90px 0 0;              /* espacio del menú fijo */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.hm .container { width: 100%; }
+.hm-fila { align-items: center; }
+.hm-texto { color: #fff; }
+.hm-titulo {
+    color: #fff;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 0 0 .5em;
+}
+.hm-parrafo {
+    color: #fff;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 32ch;
+    margin: 0 0 1.5em;
+}
+.hm-boton {
+    padding: .6em 1.4em;
+    font-size: 1rem;
+}
+.hm-imagen {
+    text-align: right;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+.hm-imagen img {
+    max-height: 560px;
+    width: auto;
+    max-width: 100%;
+}
+@media (max-width: 991px) {
+    .hm { min-height: 600px; padding: 110px 0 2.5em; }
+    .hm-texto { text-align: center; }
+    .hm-parrafo { margin-left: auto; margin-right: auto; }
+    .hm-imagen { text-align: center; margin-top: 2em; }
+    .hm-imagen img { max-height: 300px; }
+}

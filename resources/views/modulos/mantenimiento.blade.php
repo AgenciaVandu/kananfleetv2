@@ -3,30 +3,12 @@
     @push('css')
         <link rel="stylesheet" href="{{ asset('/css/modulos.css') }}">
     @endpush
-    <header>
-        <div class="bg-mantenimiento">
-            <div class="container">
-                <div class="cabecera-titular-1">
-                    <div class="row centro">
-                        <div class="col-lg-5 col-md-12 col-sm-12 m-auto ">
-                            <h1 class="source-bold">
-                                MANTENIMIENTO
-                            </h1>
-                            <p class="source-regular">
-                                Organice y programe los servicios de mantenimiento.
-                            </p>
-                            <a href="/contacto" class="btn btn-outline-light source-black">
-                                SOLICITAR DEMO
-                            </a>
-                        </div>
-                        <div class="col-lg-7 col-md-12 col-sm-12 m-auto">
-                            <img src="/img/2023//mockups/mantenimiento/1.png" class="img-fluid" alt="">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+    <x-header-modulo
+    fondo="bg-mantenimiento"
+    titulo="Mantenimiento"
+    texto="Organice y programe los servicios de mantenimiento."
+    imagen="/img/2023/mockups/mantenimiento/1.png"
+/>
     <section id="kanan-mobile">
         <div class="container-fluid">
             <div class="row pt-5">

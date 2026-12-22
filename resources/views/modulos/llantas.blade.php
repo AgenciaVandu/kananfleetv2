@@ -3,30 +3,12 @@
 @push('css')
 <link rel="stylesheet" href="{{asset('/css/modulos.css')}}">
 @endpush
-<header>
-    <div class="bg-mantenimiento">
-     <div class="container">
-         <div class="cabecera-titular-1">
-          <div class="row centro">
-              <div class="col-lg-5 col-md-12 col-sm-12 m-auto">
-                  <h1 class="source-bold">
-                    NEUMÁTICOS / LLANTAS
-                  </h2>
-                  <p class="source-regular">
-                    Obtenga el máximo aprovechamiento de sus neumáticos / llantas.
-                  </p>
-                  <a href="/contacto" class="btn btn-outline-light source-black">
-                      SOLICITAR DEMO
-                  </a>
-              </div>
-              <div class="col-lg-7 col-md-12 col-sm-12 m-auto">
-                  <img src="/img/2023/mockups/neumaticos/1.png" class="img-fluid" alt="">
-              </div>
-          </div>
-         </div>
-      </div>
-    </div>
- </header>
+<x-header-modulo
+    fondo="bg-mantenimiento"
+    titulo="Neumáticos / Llantas"
+    texto="Obtenga el máximo aprovechamiento de sus neumáticos / llantas."
+    imagen="/img/2023/mockups/neumaticos/1.png"
+/>
  <section id="kanan-mobile">
      <div class="container-fluid">
          <div class="row pt-5">
