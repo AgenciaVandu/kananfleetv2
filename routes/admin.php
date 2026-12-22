@@ -1,11 +1,10 @@
 <?php
 
-use App\Charts\ReferencesChart;
 use App\Http\Controllers\Admin\PageController;
-use App\Http\Livewire\Admin\Clients;
-use App\Http\Livewire\Admin\Curriencies;
-use App\Http\Livewire\Admin\DashboardComponent;
-use App\Http\Livewire\Admin\Users;
+use App\Livewire\Admin\Clients;
+use App\Livewire\Admin\Curriencies;
+use App\Livewire\Admin\DashboardComponent;
+use App\Livewire\Admin\Users;
 use Illuminate\Support\Facades\Route;
 
 

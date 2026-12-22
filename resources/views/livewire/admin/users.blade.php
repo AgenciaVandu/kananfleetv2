@@ -8,7 +8,7 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="flex justify-end items-center p-4">
-                <x-jet-button wire:click="$set('create','true')">{{ __('Add user') }}</x-jet-button>
+                <x-button wire:click="$set('create','true')">{{ __('Add user') }}</x-button>
             </div>
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
                 <div class="flex flex-col">
@@ -89,10 +89,10 @@
                                                     @else
                                                         <div class="text-sm text-gray-500 flex">
                                                             <a class="cursor-pointer text-indigo-600 block"
-                                                                wire:click="edit({{ $user }})">{{ __('Edit') }}</a>
+                                                                wire:click="edit({{ $user->id }})">{{ __('Edit') }}</a>
                                                             @hasrole('superadmin')
                                                                 <a class="cursor-pointer text-red-600 block mx-2"
-                                                                    wire:click="delete({{ $user }})">{{ __('Delete') }}</a>
+                                                                    wire:click="delete({{ $user->id }})">{{ __('Delete') }}</a>
                                                             @endhasrole
                                                         </div>
                                                     @endif
@@ -101,7 +101,7 @@
                                         @endforeach
                                     </tbody>
                                 </table>
-                                <x-jet-dialog-modal wire:model="editForm">
+                                <x-dialog-modal wire:model.live="editForm">
                                     <x-slot name="title">
                                         {{ __('Update user') }}
                                     </x-slot>
@@ -110,29 +110,29 @@
                                             <form>
                                                 <div class="grid grid-cols-1 gap-6">
                                                     <div class="col-span-1">
-                                                        <x-jet-label for="name" value="{{ __('Name') }}" />
-                                                        <x-jet-input id="name" type="text"
-                                                            class="mt-1 block w-full" wire:model="name" />
+                                                        <x-label for="name" value="{{ __('Name') }}" />
+                                                        <x-input id="name" type="text"
+                                                            class="mt-1 block w-full" wire:model.live="name" />
                                                         @error('name')
                                                             <span
                                                                 class="error text-red-500 text-sm">{{ $message }}</span>
                                                         @enderror
                                                     </div>
                                                     <div class="col-span-1">
-                                                        <x-jet-label for="email" value="{{ __('Email') }}" />
-                                                        <x-jet-input id="email" type="email"
-                                                            class="mt-1 block w-full" wire:model="email" />
+                                                        <x-label for="email" value="{{ __('Email') }}" />
+                                                        <x-input id="email" type="email"
+                                                            class="mt-1 block w-full" wire:model.live="email" />
                                                         @error('email')
                                                             <span
                                                                 class="error text-red-500 text-sm">{{ $message }}</span>
                                                         @enderror
                                                     </div>
                                                     {{-- <div class="col-span-1">
-                                                        <x-jet-label for="password" value="{{ __('Password') }}" />
+                                                        <x-label for="password" value="{{ __('Password') }}" />
                                                         <div class="flex items-center">
-                                                            <x-jet-input id="password"
+                                                            <x-input id="password"
                                                             type="{{ $show ? 'text' : 'password' ; }}"
-                                                            class="mt-1 block w-full" wire:model.defer="password" />
+                                                            class="mt-1 block w-full" wire:model="password" />
                                                         @if ($show)
                                                             <i class="fas fa-eye-slash ml-2 cursor-pointer"
                                                                 wire:click="$set('show', false)"></i>
@@ -146,12 +146,12 @@
                                                         @enderror
                                                     </div>
                                                     <div class="col-span-1">
-                                                        <x-jet-label for="password_confirmation"
+                                                        <x-label for="password_confirmation"
                                                             value="{{ __('Confirm Password') }}" />
                                                             <div class="flex items-center">
-                                                                <x-jet-input id="password_confirmation"
+                                                                <x-input id="password_confirmation"
                                                                 type="{{ $show_confirmation ? 'text' : 'password' ; }}"
-                                                                class="mt-1 block w-full" wire:model.defer="password_confirmation" />
+                                                                class="mt-1 block w-full" wire:model="password_confirmation" />
                                                             @if ($show_confirmation)
                                                                 <i class="fas fa-eye-slash ml-2 cursor-pointer"
                                                                     wire:click="$set('show_confirmation', false)"></i>
@@ -165,8 +165,8 @@
                                                         @enderror
                                                     </div> --}}
                                                     <div class="col-span-1">
-                                                        <x-jet-label for="role" value="{{ __('Role') }}" />
-                                                        <select wire:model="role"
+                                                        <x-label for="role" value="{{ __('Role') }}" />
+                                                        <select wire:model.live="role"
                                                             class="w-full rounded-md border-gray-200">
                                                             <option value="" disabled selected>Selecciona una
                                                                 opcion
@@ -186,17 +186,17 @@
                                             </form>
                                     </x-slot>
                                     <x-slot name="footer">
-                                        <x-jet-button wire:click="update">{{ __('Update') }}
-                                        </x-jet-button>
+                                        <x-button wire:click="update">{{ __('Update') }}
+                                        </x-button>
                                     </x-slot>
-                                </x-jet-dialog-modal>
+                                </x-dialog-modal>
                                 <div class="px-3 py-2">
                                     {{ $users->links() }}
                                 </div>
                             </div>
                         </div>
 
-                        <x-jet-dialog-modal wire:model="create">
+                        <x-dialog-modal wire:model.live="create">
                             <x-slot name="title">
                                 {{ __('Add user') }}
                             </x-slot>
@@ -205,27 +205,27 @@
                                     <form>
                                         <div class="grid grid-cols-1 gap-6">
                                             <div class="col-span-1">
-                                                <x-jet-label for="name" value="{{ __('Name') }}" />
-                                                <x-jet-input id="name" type="text" class="mt-1 block w-full"
-                                                    wire:model.defer="name" />
+                                                <x-label for="name" value="{{ __('Name') }}" />
+                                                <x-input id="name" type="text" class="mt-1 block w-full"
+                                                    wire:model="name" />
                                                 @error('name')
                                                     <span class="error text-red-500 text-sm">{{ $message }}</span>
                                                 @enderror
                                             </div>
                                             <div class="col-span-1">
-                                                <x-jet-label for="email" value="{{ __('Email') }}" />
-                                                <x-jet-input id="email" type="email" class="mt-1 block w-full"
-                                                    wire:model.defer="email" />
+                                                <x-label for="email" value="{{ __('Email') }}" />
+                                                <x-input id="email" type="email" class="mt-1 block w-full"
+                                                    wire:model="email" />
                                                 @error('email')
                                                     <span class="error text-red-500 text-sm">{{ $message }}</span>
                                                 @enderror
                                             </div>
                                             <div class="col-span-1">
-                                                <x-jet-label for="password" value="{{ __('Password') }}" />
+                                                <x-label for="password" value="{{ __('Password') }}" />
                                                 <div class="flex items-center">
-                                                    <x-jet-input id="password"
+                                                    <x-input id="password"
                                                     type="{{ $show ? 'text' : 'password' ; }}"
-                                                    class="mt-1 block w-full" wire:model.defer="password" />
+                                                    class="mt-1 block w-full" wire:model="password" />
                                                 @if ($show)
                                                     <i class="fas fa-eye-slash ml-2 cursor-pointer"
                                                         wire:click="$set('show', false)"></i>
@@ -239,12 +239,12 @@
                                                 @enderror
                                             </div>
                                             <div class="col-span-1">
-                                                <x-jet-label for="password_confirmation"
+                                                <x-label for="password_confirmation"
                                                     value="{{ __('Confirm Password') }}" />
                                                     <div class="flex items-center">
-                                                        <x-jet-input id="password_confirmation"
+                                                        <x-input id="password_confirmation"
                                                         type="{{ $show_confirmation ? 'text' : 'password' ; }}"
-                                                        class="mt-1 block w-full" wire:model.defer="password_confirmation" />
+                                                        class="mt-1 block w-full" wire:model="password_confirmation" />
                                                     @if ($show_confirmation)
                                                         <i class="fas fa-eye-slash ml-2 cursor-pointer"
                                                             wire:click="$set('show_confirmation', false)"></i>
@@ -258,8 +258,8 @@
                                                 @enderror
                                             </div>
                                             <div class="col-span-1">
-                                                <x-jet-label for="role" value="{{ __('Role') }}" />
-                                                <select wire:model="role" class="w-full rounded-md border-gray-200">
+                                                <x-label for="role" value="{{ __('Role') }}" />
+                                                <select wire:model.live="role" class="w-full rounded-md border-gray-200">
                                                     <option value="" disabled selected>Selecciona una opcion
                                                     </option>
                                                     @foreach ($roles as $role)
@@ -275,10 +275,10 @@
                                     </form>
                             </x-slot>
                             <x-slot name="footer">
-                                <x-jet-button wire:click="store">{{ __('Add') }}</x-jet-button>
+                                <x-button wire:click="store">{{ __('Add') }}</x-button>
                             </x-slot>
 
-                        </x-jet-dialog-modal>
+                        </x-dialog-modal>
 
                     </div>
                 </div>

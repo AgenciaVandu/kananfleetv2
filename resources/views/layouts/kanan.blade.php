@@ -44,11 +44,6 @@
             src="https://www.facebook.com/tr?id=309569444491923&ev=PageView&noscript=1" />
     </noscript>
     <!-- End Meta Pixel Code -->
-    {!! htmlScriptTagJsApi([
-        'action' => 'homepage',
-        'callback_then' => 'callbackThen',
-        'callback_catch' => 'callbackCatch'
-    ]) !!}
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
 
 

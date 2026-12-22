@@ -11,12 +11,12 @@
         @endif
 
         <div class="mb-2">
-            <x-jet-label value="Name" />
-            <x-jet-input type="text" class="w-full" wire:model="name" />
+            <x-label value="Name" />
+            <x-input type="text" class="w-full" wire:model.live="name" />
         </div>
         <div class="mb-2">
-            <x-jet-label value="Link" />
-            <x-jet-input type="text" class="w-full" wire:model="link" />
+            <x-label value="Link" />
+            <x-input type="text" class="w-full" wire:model.live="link" />
         </div>
         <div
             class="relative h-40 rounded-lg border-dashed border-2 border-gray-200 bg-white flex justify-center items-center cursor-pointer">
@@ -29,7 +29,7 @@
                     <span class="block text-blue-400 font-normal cursor-pointer">Examina archivos</span>
                 </div>
             </div>
-            <input type="file" class="h-full w-full opacity-0" wire:model="file">
+            <input type="file" class="h-full w-full opacity-0" wire:model.live="file">
         </div>
         @error('file') <span class="error">{{ $message }}</span> @enderror
 
@@ -43,9 +43,9 @@
                         <img class="w-32 text-center mt-2" src="{{ Storage::url($image->url) }}"><br>
                         <div class="flex justify-between items-center py-2 mx-2">
                             <i class="far fa-image ml-2"></i>
-                            <i wire:click="edit({{ $image }})"
+                            <i wire:click="edit({{ $image->id }})"
                                 class="fas fa-pencil-alt cursor-pointer text-gray-800 hover:text-blue-600 transition duration-500 ease-in-out transform hover:-translate-y-1 hover:scale-110"></i>
-                            <i wire:click="delete({{ $image }})"
+                            <i wire:click="delete({{ $image->id }})"
                                 class="fas fa-trash cursor-pointer text-gray-800 hover:text-red-600 transition duration-500 ease-in-out transform hover:-translate-y-1 hover:scale-110"
                                 alt="Eliminar"></i>
                         </div>
@@ -54,17 +54,17 @@
             @endif
         </div>
         <div class="flex justify-end mt-4">
-            <x-jet-action-message class="mr-3" on="saved">
+            <x-action-message class="mr-3" on="saved">
                 Agregado
-            </x-jet-action-message>
+            </x-action-message>
             @if ($file)
-                <x-jet-button type="submit" wire:loading.attr="disabled">Agregar
-                </x-jet-button>
+                <x-button type="submit" wire:loading.attr="disabled">Agregar
+                </x-button>
             @endif
         </div>
     </form>
 
-    <x-jet-dialog-modal wire:model="editForm.open">
+    <x-dialog-modal wire:model.live="editForm.open">
         <x-slot name="title">Editar aliado</x-slot>
         <x-slot name="content">
             <div class="space-y-3">
@@ -79,26 +79,26 @@
 
                 </div>
                 <div>
-                    <x-jet-label value="Nombre" />
-                    <x-jet-input wire:model="editForm.name" type="text" placeholder="Nombre de aliado"
+                    <x-label value="Nombre" />
+                    <x-input wire:model.live="editForm.name" type="text" placeholder="Nombre de aliado"
                         class="w-full" />
-                    <x-jet-input-error for="editForm.link" />
-                    <x-jet-label value="Link" />
-                    <x-jet-input wire:model="editForm.link" type="text" placeholder="link" class="w-full" />
-                    <x-jet-input-error for="editForm.link" />
+                    <x-input-error for="editForm.link" />
+                    <x-label value="Link" />
+                    <x-input wire:model.live="editForm.link" type="text" placeholder="link" class="w-full" />
+                    <x-input-error for="editForm.link" />
                 </div>
                 <div>
-                    <x-jet-label value="Imagen" />
-                    <x-jet-input wire:model="editImage" type="file" accept="image/*" class="mt-1 w-full"
+                    <x-label value="Imagen" />
+                    <x-input wire:model.live="editImage" type="file" accept="image/*" class="mt-1 w-full"
                         id="{{ $rand }}" />
-                    <x-jet-input-error for="editImage" />
+                    <x-input-error for="editImage" />
                 </div>
             </div>
         </x-slot>
         <x-slot name="footer">
-            <x-jet-button wire:loading.attr="disabled" wire:target="editImage,update" wire:click="update">Actualizar
-            </x-jet-button>
+            <x-button wire:loading.attr="disabled" wire:target="editImage,update" wire:click="update">Actualizar
+            </x-button>
         </x-slot>
 
-    </x-jet-dialog-modal>
+    </x-dialog-modal>
 </div>

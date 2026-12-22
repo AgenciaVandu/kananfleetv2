@@ -9,12 +9,12 @@
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
                 @if ($show)
                     <div class="p-4">
-                        <x-jet-secondary-button wire:click="index">{{ __('Back') }}</x-jet-secondary-button>
+                        <x-secondary-button wire:click="index">{{ __('Back') }}</x-secondary-button>
                     </div>
                 @endif
                 @if ($table)
                     <div class="flex justify-end p-4">
-                        <x-jet-button wire:click="$set('addClient','true')">{{ __('Add client') }}</x-jet-button>
+                        <x-button wire:click="$set('addClient','true')">{{ __('Add client') }}</x-button>
                     </div>
                 @endif
                 @if ($table)
@@ -81,11 +81,11 @@
                                                         Cliente</td>
                                                     <td
                                                         class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                        <a wire:click="show({{ $client }})"
+                                                        <a wire:click="showClient({{ $client->id }})"
                                                             class="text-indigo-600 hover:text-indigo-900 cursor-pointer">{{ __('Open') }}</a>
                                                         <span
                                                             class="ml-2 text-red-600 hover:text-red-900 cursor-pointer"
-                                                            wire:click="delete({{ $client }})">{{ __('Delete') }}</span>
+                                                            wire:click="delete({{ $client->id }})">{{ __('Delete') }}</span>
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -100,36 +100,36 @@
                     </div>
                 @endif
 
-                <x-jet-dialog-modal wire:model="addClient">
+                <x-dialog-modal wire:model.live="addClient">
                     <x-slot name="title">{{ __('Add client') }}</x-slot>
                     <x-slot name="content">
                         <div class="space-y-4">
                             <div>
-                                <x-jet-label for="name" value="{{ __('Name') }}" />
-                                <x-jet-input id="name" class="block mt-1 w-full" type="text"
-                                    wire:model="name" />
-                                <x-jet-input-error for="name" />
+                                <x-label for="name" value="{{ __('Name') }}" />
+                                <x-input id="name" class="block mt-1 w-full" type="text"
+                                    wire:model.live="name" />
+                                <x-input-error for="name" />
                             </div>
 
                             <div class="mt-4">
-                                <x-jet-label for="name" value="{{ __('Bussiness name') }}" />
-                                <x-jet-input id="name" class="block mt-1 w-full" type="text"
-                                    wire:model="bussiness_name" />
-                                <x-jet-input-error for="bussiness_name" />
+                                <x-label for="name" value="{{ __('Bussiness name') }}" />
+                                <x-input id="name" class="block mt-1 w-full" type="text"
+                                    wire:model.live="bussiness_name" />
+                                <x-input-error for="bussiness_name" />
                             </div>
 
                             <div class="mt-4">
-                                <x-jet-label for="email" value="{{ __('Email') }}" />
-                                <x-jet-input id="email" class="block mt-1 w-full" type="email"
-                                    wire:model="email" />
-                                <x-jet-input-error for="email" />
+                                <x-label for="email" value="{{ __('Email') }}" />
+                                <x-input id="email" class="block mt-1 w-full" type="email"
+                                    wire:model.live="email" />
+                                <x-input-error for="email" />
                             </div>
 
                             <div class="mt-4">
-                                <x-jet-label for="password" value="{{ __('Password') }}" />
+                                <x-label for="password" value="{{ __('Password') }}" />
                                 <div class="flex items-center ">
-                                    <x-jet-input id="password" class="block mt-1 w-full"
-                                        type="{{ $showPass ? 'text' : 'password' }}" wire:model="password" />
+                                    <x-input id="password" class="block mt-1 w-full"
+                                        type="{{ $showPass ? 'text' : 'password' }}" wire:model.live="password" />
                                     @if ($showPass)
                                         <i class="fas fa-eye-slash ml-2 cursor-pointer"
                                             wire:click="$set('showPass', false)"></i>
@@ -138,41 +138,41 @@
                                             wire:click="$set('showPass', true)"></i>
                                     @endif
                                 </div>
-                                <x-jet-input-error for="password" />
+                                <x-input-error for="password" />
                             </div>
 
                             <div class="mt-4">
-                                <x-jet-label for="name" value="{{ __('Company name') }}" />
-                                <x-jet-input id="name" class="block mt-1 w-full" type="text"
-                                    wire:model="company_name" />
-                                <x-jet-input-error for="company_name" />
+                                <x-label for="name" value="{{ __('Company name') }}" />
+                                <x-input id="name" class="block mt-1 w-full" type="text"
+                                    wire:model.live="company_name" />
+                                <x-input-error for="company_name" />
                             </div>
 
                             <div class="mt-4">
-                                <x-jet-label for="name" value="{{ __('RFC') }}" />
-                                <x-jet-input id="name" class="block mt-1 w-full" type="text"
-                                    wire:model="RFC" />
-                                <x-jet-input-error for="RFC" />
+                                <x-label for="name" value="{{ __('RFC') }}" />
+                                <x-input id="name" class="block mt-1 w-full" type="text"
+                                    wire:model.live="RFC" />
+                                <x-input-error for="RFC" />
                             </div>
 
                             <div class="mt-4">
-                                <x-jet-label for="name" value="{{ __('Legal representative name') }}" />
-                                <x-jet-input id="name" class="block mt-1 w-full" type="text"
-                                    wire:model="legal_representative_name" />
-                                <x-jet-input-error for="legal_representative_name" />
+                                <x-label for="name" value="{{ __('Legal representative name') }}" />
+                                <x-input id="name" class="block mt-1 w-full" type="text"
+                                    wire:model.live="legal_representative_name" />
+                                <x-input-error for="legal_representative_name" />
                             </div>
                         </div>
                     </x-slot>
                     <x-slot name="footer">
-                        <x-jet-button wire:click="store">{{ __('Add') }}
-                        </x-jet-button>
+                        <x-button wire:click="store">{{ __('Add') }}
+                        </x-button>
                     </x-slot>
 
-                </x-jet-dialog-modal>
+                </x-dialog-modal>
 
                 @if ($show)
                     <div class="p-6 bg-gray-100">
-                        <x-jet-form-section submit="update">
+                        <x-form-section submit="update">
                             <x-slot name="title">
                                 Información del cliente
                             </x-slot>
@@ -183,50 +183,50 @@
 
                             <x-slot name="form">
                                 <div class="col-span-6 sm:col-span-4">
-                                    <x-jet-label value="Nombre" />
-                                    <x-jet-input type="text" wire:model="editForm.name" class="w-full"
+                                    <x-label value="Nombre" />
+                                    <x-input type="text" wire:model.live="editForm.name" class="w-full"
                                         placeholder="Nombre del cliente" />
-                                    <x-jet-input-error for="editForm.name" />
+                                    <x-input-error for="editForm.name" />
                                 </div>
                                 <div class="col-span-6 sm:col-span-4">
-                                    <x-jet-label value="Empresa" />
-                                    <x-jet-input type="text" wire:model="editForm.company_name" class="w-full"
+                                    <x-label value="Empresa" />
+                                    <x-input type="text" wire:model.live="editForm.company_name" class="w-full"
                                         placeholder="Nombre del cliente" />
-                                    <x-jet-input-error for="editForm.company_name" />
+                                    <x-input-error for="editForm.company_name" />
                                 </div>
                                 <div class="col-span-6 sm:col-span-4">
-                                    <x-jet-label value="{{ __('Bussiness name') }}" />
-                                    <x-jet-input type="text" wire:model="editForm.bussiness_name" class="w-full"
+                                    <x-label value="{{ __('Bussiness name') }}" />
+                                    <x-input type="text" wire:model.live="editForm.bussiness_name" class="w-full"
                                         placeholder="Razón Social" />
-                                    <x-jet-input-error for="editForm.bussiness_name" />
+                                    <x-input-error for="editForm.bussiness_name" />
                                 </div>
                                 <div class="col-span-6 sm:col-span-4">
-                                    <x-jet-label value="{{ __('RFC') }}" />
-                                    <x-jet-input type="text" wire:model="editForm.RFC" class="w-full"
+                                    <x-label value="{{ __('RFC') }}" />
+                                    <x-input type="text" wire:model.live="editForm.RFC" class="w-full"
                                         placeholder="RFC" />
-                                    <x-jet-input-error for="editForm.RFC" />
+                                    <x-input-error for="editForm.RFC" />
                                 </div>
                                 <div class="col-span-6 sm:col-span-4">
-                                    <x-jet-label value="Email" />
-                                    <x-jet-input type="text" wire:model="editForm.email"
+                                    <x-label value="Email" />
+                                    <x-input type="text" wire:model.live="editForm.email"
                                         class="w-full bg-gray-100" placeholder="Email" />
-                                    <x-jet-input-error for="editForm.email" />
+                                    <x-input-error for="editForm.email" />
                                 </div>
                                 <div class="col-span-6 sm:col-span-4">
-                                    <x-jet-label value="Representante legal" />
-                                    <x-jet-input type="text" wire:model="editForm.legal_representative_name"
+                                    <x-label value="Representante legal" />
+                                    <x-input type="text" wire:model.live="editForm.legal_representative_name"
                                         class="w-full" placeholder="Representante legal" />
-                                    <x-jet-input-error for="editForm.legal_representative_name" />
+                                    <x-input-error for="editForm.legal_representative_name" />
                                 </div>
                             </x-slot>
 
                             <x-slot name="actions" class="flex items-center">
-                                <x-jet-action-message class="mr-3 text-green-500" on="updated">
+                                <x-action-message class="mr-3 text-green-500" on="updated">
                                     Cliente actualizado
-                                </x-jet-action-message>
-                                <x-jet-button>{{ __('Update') }}</x-jet-button>
+                                </x-action-message>
+                                <x-button>{{ __('Update') }}</x-button>
                             </x-slot>
-                        </x-jet-form-section>
+                        </x-form-section>
                     </div>
                     <div class="p-6">
                         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -234,8 +234,8 @@
                         </h2>
                         <div class="p-6">
                             <div class="flex justify-end">
-                                <x-jet-danger-button wire:click="$set('addOrder','true')">{{ __('Add order') }}
-                                </x-jet-danger-button>
+                                <x-danger-button wire:click="$set('addOrder','true')">{{ __('Add order') }}
+                                </x-danger-button>
                             </div>
                             <div class="mt-4 p-4 bg-gray-100 rounded-lg shadow-lg">
                                 <div class="flex flex-col">
@@ -262,7 +262,7 @@
                                                                 <td class="px-6 py-4 whitespace-normal text-center">
                                                                     <div class="text-sm text-gray-900">
                                                                         {{ $order->contract }}
-                                                                        <a wire:click="editOrder({{ $order }})"
+                                                                        <a wire:click="openEditOrder({{ $order->id }})"
                                                                             class="text-indigo-600 hover:text-indigo-900 cursor-pointer mx-1">
                                                                             <i class="fas fa-pen"></i>
                                                                         </a>
@@ -298,12 +298,12 @@
                                                                                             @case(1)
                                                                                                 <i
                                                                                                     class="far fa-clock text-orange-300"></i>
-                                                                                                <a wire:click="editReference({{ $reference }})"
+                                                                                                <a wire:click="openEditReference({{ $reference->id }})"
                                                                                                     class="text-indigo-600 hover:text-indigo-900 cursor-pointer mx-1">
                                                                                                     <i class="fas fa-pen"></i>
                                                                                                 </a>
                                                                                                 <i class="fas fa-trash cursor-pointer hover:text-red-600"
-                                                                                                    wire:click="deleteReference({{ $reference }})"></i>
+                                                                                                    wire:click="deleteReference({{ $reference->id }})"></i>
                                                                                             @break
 
                                                                                             @case(2)
@@ -322,7 +322,7 @@
                                                                 </td>
                                                                 <td
                                                                     class="px-6 py-4 whitespace-nowrap text-right text-xs font-medium">
-                                                                    <a wire:click="formAddReferences({{ $order }})"
+                                                                    <a wire:click="formAddReferences({{ $order->id }})"
                                                                         class="bg-green-600 hover:bg-green-900 text-white px-2 py-1 rounded-md cursor-pointer mx-1">
                                                                         {{ __('Add Split') }}
                                                                     </a>
@@ -337,59 +337,59 @@
                                 </div>
                             </div>
 
-                            <x-jet-dialog-modal wire:model="addOrder">
+                            <x-dialog-modal wire:model.live="addOrder">
                                 <x-slot name="title">{{ __('Add order') }}</x-slot>
                                 <x-slot name="content">
                                     <div class="space-y-4">
                                         <div>
-                                            <x-jet-label for="contractDescription" value="{{ __('Contract') }}" />
-                                            <x-jet-input wire:keydown.enter="storeOrder" id="contractDescription"
+                                            <x-label for="contractDescription" value="{{ __('Contract') }}" />
+                                            <x-input wire:keydown.enter="storeOrder" id="contractDescription"
                                                 class="block mt-1 w-full" type="text"
-                                                wire:model="contractDescription" />
-                                            <x-jet-input-error for="contractDescription" />
+                                                wire:model.live="contractDescription" />
+                                            <x-input-error for="contractDescription" />
                                         </div>
                                     </div>
                                 </x-slot>
                                 <x-slot name="footer">
-                                    <x-jet-button wire:click="storeOrder">{{ __('Add') }}
-                                    </x-jet-button>
+                                    <x-button wire:click="storeOrder">{{ __('Add') }}
+                                    </x-button>
                                 </x-slot>
-                            </x-jet-dialog-modal>
+                            </x-dialog-modal>
 
-                            <x-jet-dialog-modal wire:model="editOrder.open">
+                            <x-dialog-modal wire:model.live="editOrder.open">
                                 <x-slot name="title">{{ __('Update order') }}</x-slot>
                                 <x-slot name="content">
                                     <div class="space-y-4">
                                         <div>
-                                            <x-jet-label for="contractDescription" value="{{ __('Contract') }}" />
-                                            <x-jet-input wire:keydown.enter="updateOrder"
+                                            <x-label for="contractDescription" value="{{ __('Contract') }}" />
+                                            <x-input wire:keydown.enter="updateOrder"
                                                 id="editOrder.contractDescription" class="block mt-1 w-full"
-                                                type="text" wire:model="editOrder.contractDescription" />
-                                            <x-jet-input-error for="editOrder.contractDescription" />
+                                                type="text" wire:model.live="editOrder.contractDescription" />
+                                            <x-input-error for="editOrder.contractDescription" />
                                         </div>
                                     </div>
                                 </x-slot>
                                 <x-slot name="footer">
-                                    <x-jet-button wire:click="updateOrder">{{ __('Update') }}
-                                    </x-jet-button>
+                                    <x-button wire:click="updateOrder">{{ __('Update') }}
+                                    </x-button>
                                 </x-slot>
-                            </x-jet-dialog-modal>
+                            </x-dialog-modal>
                         </div>
                     </div>
                     {{-- Modal para crear referencias --}}
-                    <x-jet-dialog-modal wire:model="addReference" class="w-full">
+                    <x-dialog-modal wire:model.live="addReference" class="w-full">
                         <x-slot name="title">{{ __('Add Split') }}</x-slot>
                         <x-slot name="content">
                             <div class="space-y-4">
                                 <div>
-                                    <x-jet-label for="description" value="{{ __('Description') }}" />
-                                    <x-jet-input id="description" class="block mt-1 w-full" type="text"
-                                        wire:model="description" />
-                                    <x-jet-input-error for="description" />
+                                    <x-label for="description" value="{{ __('Description') }}" />
+                                    <x-input id="description" class="block mt-1 w-full" type="text"
+                                        wire:model.live="description" />
+                                    <x-input-error for="description" />
                                 </div>
                                 <div>
-                                    <x-jet-label for="currency" value="{{ __('Currency') }}" />
-                                    <select wire:model="currency"
+                                    <x-label for="currency" value="{{ __('Currency') }}" />
+                                    <select wire:model.live="currency"
                                         class="block mt-1 w-full border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm">
                                         {{-- Crear options con codigos ISO en minusculas de las siguientes monedas
                                             Estados Unidos: Dólar Estadounidense
@@ -411,13 +411,13 @@
                                         <option value="dop">DOP (Peso Dominicano)</option>
                                         <option value="pen">PEN (Sol Peruano)</option>
                                     </select>
-                                    <x-jet-input-error for="currency" />
+                                    <x-input-error for="currency" />
                                 </div>
                                 <div>
-                                    <x-jet-label for="amount" value="{{ __('Amount') }}" />
-                                    <x-jet-input id="amount" class="block mt-1 w-full" type="number"
-                                        wire:model="amount" />
-                                    <x-jet-input-error for="amount" />
+                                    <x-label for="amount" value="{{ __('Amount') }}" />
+                                    <x-input id="amount" class="block mt-1 w-full" type="number"
+                                        wire:model.live="amount" />
+                                    <x-input-error for="amount" />
                                 </div>
                                 <div class="text-xs text-red-500">
                                     Considerar montos minimos de  lo contrario la pasarela de pagos no funcionara
@@ -449,25 +449,25 @@
                             </div>
                         </x-slot>
                         <x-slot name="footer">
-                            <x-jet-button wire:click="storeReference">{{ __('Add') }}
-                            </x-jet-button>
+                            <x-button wire:click="storeReference">{{ __('Add') }}
+                            </x-button>
                         </x-slot>
-                    </x-jet-dialog-modal>
+                    </x-dialog-modal>
 
                     {{-- Modal para actualizar referencias --}}
-                    <x-jet-dialog-modal wire:model="editReference.open">
+                    <x-dialog-modal wire:model.live="editReference.open">
                         <x-slot name="title">{{ __('Edit Split') }}</x-slot>
                         <x-slot name="content">
                             <div class="space-y-4">
                                 <div class="mt-4">
-                                    <x-jet-label for="description" value="{{ __('Description') }}" />
-                                    <x-jet-input id="description" class="block mt-1 w-full" type="text"
-                                        wire:model="editReference.description" />
-                                    <x-jet-input-error for="editReference.description" />
+                                    <x-label for="description" value="{{ __('Description') }}" />
+                                    <x-input id="description" class="block mt-1 w-full" type="text"
+                                        wire:model.live="editReference.description" />
+                                    <x-input-error for="editReference.description" />
                                 </div>
                                 <div>
-                                    <x-jet-label for="currency" value="{{ __('Currency') }}" />
-                                    <select wire:model="editReference.currency"
+                                    <x-label for="currency" value="{{ __('Currency') }}" />
+                                    <select wire:model.live="editReference.currency"
                                         class="block mt-1 w-full border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm">
                                         {{-- Crear options con codigos ISO en minusculas de las siguientes monedas
                                             Estados Unidos: Dólar Estadounidense
@@ -489,13 +489,13 @@
                                         <option value="dop">DOP (Peso Dominicano)</option>
                                         <option value="pen">PEN (Sol Peruano)</option>
                                     </select>
-                                    <x-jet-input-error for="currency" />
+                                    <x-input-error for="currency" />
                                 </div>
                                 <div>
-                                    <x-jet-label for="amount" value="{{ __('Amount') }}" />
-                                    <x-jet-input id="amount" class="block mt-1 w-full" type="number"
-                                        wire:model="editReference.amount" />
-                                    <x-jet-input-error for="editReference.amount" />
+                                    <x-label for="amount" value="{{ __('Amount') }}" />
+                                    <x-input id="amount" class="block mt-1 w-full" type="number"
+                                        wire:model.live="editReference.amount" />
+                                    <x-input-error for="editReference.amount" />
                                     @if (session()->has('currency_errors'))
                                         <div class="alert alert-success">
                                             {{ session('message') }}
@@ -532,10 +532,10 @@
                             </div>
                         </x-slot>
                         <x-slot name="footer">
-                            <x-jet-button wire:click="updateReference">{{ __('Update') }}
-                            </x-jet-button>
+                            <x-button wire:click="updateReference">{{ __('Update') }}
+                            </x-button>
                         </x-slot>
-                    </x-jet-dialog-modal>
+                    </x-dialog-modal>
                 @endif
             </div>
         </div>
