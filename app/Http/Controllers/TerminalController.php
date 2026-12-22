@@ -7,12 +7,12 @@ use App\Models\Currency;
 use App\Models\Order;
 use App\Models\Reference;
 use App\Models\Voucher;
-use Error;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Openpay\Data\Openpay;
 use Stripe\StripeClient;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Password;
@@ -42,149 +42,208 @@ class TerminalController extends Controller
     public function checkout(Request $request)
     {
         $request->validate([
-            'splits' => 'required'
+            'splits' => 'required|array',
+            'splits.*' => 'integer',
         ]);
-        $total = 0;
-        $description = "";
+
         $order = json_decode($request->order);
-        $splits = $request->splits;
-        $references = [];
-        $currency = Reference::find($request->splits[0]);
-        $x = $currency->currency;
+        $splits = array_unique($request->splits);
 
-        foreach ($request->splits as $split) {
-            $y = Reference::find($split);
-            $y = $y->currency;
-            if ($x != $y) {
-                return Redirect::back()->withErrors(['currency_error' => 'Los conceptos deben ser de la misma divisa para poder realizar la orden de pago']);
-            }
+        // Solo conceptos pendientes que pertenezcan a una orden del usuario autenticado
+        $references = Reference::whereIn('id', $splits)
+            ->where('status', Reference::PENDIENTE)
+            ->whereHas('order', function ($query) {
+                $query->where('user_id', auth()->id());
+            })
+            ->get();
+
+        if ($references->count() !== count($splits)) {
+            return Redirect::back()->withErrors(['splits' => 'Alguno de los conceptos seleccionados no está disponible para pago.']);
         }
 
+        $x = $references->first()->currency;
 
-        foreach ($request->splits as $split) {
-            $reference = Reference::find($split);
-            array_push($references, $reference);
-            $total = $reference->amount + $total;
+        if ($references->pluck('currency')->unique()->count() > 1) {
+            return Redirect::back()->withErrors(['currency_error' => 'Los conceptos deben ser de la misma divisa para poder realizar la orden de pago']);
         }
+
+        $total = $references->sum(function ($reference) {
+            return (float) $reference->amount;
+        });
+        $references = $references->all();
 
         session([
-            'description' => $order->contract,
+            'description' => $order->contract ?? '',
             'references' => $references,
             'total' => $total,
-            'currency' => $currency->currency
+            'currency' => $x
         ]);
 
-        return view('terminal.checkout', compact('total', 'splits', 'references', 'order','x'));
+        return view('terminal.checkout', compact('total', 'splits', 'references', 'order', 'x'));
     }
 
     public function payment()
     {
+        $references = session()->get('references', []);
 
-        // This is a public sample test API key.
-        // Don’t submit any personally identifiable information in requests made with this key.
-        // Sign in to see your own test API key embedded in code samples.
-        \Stripe\Stripe::setApiKey(config('stripe.stripe_secret'));
-
-        function calculateOrderAmount(array $items): int
-        {
-            /* $currency_base = Currency::find(1);
-            $conversion = Http::get("https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF60653/datos/" . now()->format('Y-m-d') . "/" . now()->format('Y-m-d') . "/?token=570f63e4e5caaa0a8848bcc07e31ba64774bfb9838a9940cba6b5003cb6bcfc8"); //SF43784
-            $conversion = json_decode($conversion);
-            $valor = $currency_base->mxn;
-            foreach ($conversion->bmx->series as $valor) {
-                foreach ($valor->datos as $dato) {
-                    $valor = $dato->dato;
-                }
-            }
- */
-            // Replace this constant with a calculation of the order's amount
-            // Calculate the order total on the server to prevent
-            // people from directly manipulating the amount on the client
-            return (session()->get('total') * 100);
+        if (empty($references) || !session()->has('total')) {
+            return response()->json(['error' => 'No hay conceptos seleccionados para pagar.'], 400);
         }
 
-        header('Content-Type: application/json');
+        \Stripe\Stripe::setApiKey(config('stripe.stripe_secret'));
 
         try {
-            // retrieve JSON from POST body
-            $jsonStr = file_get_contents('php://input');
-            $jsonObj = json_decode($jsonStr);
-
-            // Create a PaymentIntent with amount and currency
+            // El monto se calcula en el servidor a partir de la sesión, nunca desde el navegador
             $paymentIntent = \Stripe\PaymentIntent::create([
-                'amount' => calculateOrderAmount($jsonObj->items),
-                'currency' => ''.session()->get('currency'),
+                'amount' => (int) round(session()->get('total') * 100),
+                'currency' => strtolower(session()->get('currency')),
+                'description' => session()->get('description'),
                 'automatic_payment_methods' => [
                     'enabled' => true,
                 ],
+                'metadata' => [
+                    'user_id' => (string) auth()->id(),
+                    'reference_ids' => implode(',', collect($references)->pluck('id')->all()),
+                ],
             ]);
-
-            $output = [
-                'clientSecret' => $paymentIntent->client_secret,
-            ];
-
-            echo json_encode($output);
-        } catch (Error $e) {
-            http_response_code(500);
-            echo json_encode(['error' => $e->getMessage()]);
-        }
-        /* return $request->all(); */
-        /*  \Stripe\Stripe::setApiKey('sk_test_51KULvVKf8f7JJzzSjcPs9vldR1BNXfH0X0LSTmCgo9CzxP9izxkB0lu7eEhG8CWRYsPkYWegiiUlZ70sXShDHqH0009iagICz8');
-
-        // Token is created using Stripe Checkout or Elements!
-        // Get the payment token ID submitted by the form:
-
-        try {
-            $charge = \Stripe\Charge::create([
-                'amount' => (session()->get('total')*100)*$currency_base->mxn,
-                'currency' => 'mxn',
-                'source' => $request->stripeToken,
-                'description' => session()->get('description'),
-            ]);
-
-        } catch (\Throwable $th) {
-            return redirect()->route('terminal.reject');
+        } catch (\Throwable $e) {
+            report($e);
+            return response()->json(['error' => 'No fue posible iniciar el pago.'], 500);
         }
 
-
-        if ($charge->captured) {
-        foreach (['asistente@vectiumsureste.com','recheverria@etecno.com.mx','jestefani@etecno.com.mx',auth()->user()->email] as $emails) {
-            Mail::to($emails)->send(new OrderShipped(session()->get('references')));
-        }
-            foreach (session()->get('references') as $reference) {
-                $reference = Reference::find($reference->id);
-                $reference->status = 2;
-                $reference->update();
-            }
-            return redirect()->route('terminal.aproved');
-        }else{
-            return redirect()->route('terminal.reject');
-        }
- */
+        return response()->json(['clientSecret' => $paymentIntent->client_secret]);
     }
 
-    public function validateChargeOpenPay()
+    /**
+     * Página de regreso de Stripe. Confirma el pago directamente con Stripe
+     * antes de marcar los conceptos como pagados.
+     */
+    public function approved(Request $request)
     {
-        $idOrderOpenPay = $_GET['id'];
-        $openpay = Openpay::getInstance(config('openpay.merchant_id'), config('openpay.private_key'), config('openpay.country_code'));
-        $charge = $openpay->charges->get($idOrderOpenPay);
-        $idOrder = $charge->serializableData["order_id"];
-        $validationCharge = $charge->status;
-        /* return $validationCharge; */
+        $intentId = $request->query('payment_intent');
 
-        $voucher = Voucher::find($idOrder);
-
-        if ($validationCharge == 'completed') {
-            foreach (session()->get('references') as $reference) {
-                $reference = Reference::find($reference->id);
-                $reference->status = 2;
-                $reference->update();
-            }
-            $voucher->id_openpay =  $idOrderOpenPay;
-            $voucher->update();
-
-            return redirect()->route('terminal.aproved');
+        if (!$intentId) {
+            return redirect()->route('terminal.reject');
         }
+
+        \Stripe\Stripe::setApiKey(config('stripe.stripe_secret'));
+
+        try {
+            $intent = \Stripe\PaymentIntent::retrieve($intentId);
+        } catch (\Throwable $e) {
+            report($e);
+            return redirect()->route('terminal.reject');
+        }
+
+        $userId = isset($intent->metadata['user_id']) ? (string) $intent->metadata['user_id'] : '';
+        $ids = isset($intent->metadata['reference_ids']) ? array_filter(explode(',', $intent->metadata['reference_ids'])) : [];
+
+        if ($intent->status !== 'succeeded' || $userId !== (string) auth()->id() || empty($ids)) {
+            return redirect()->route('terminal.reject');
+        }
+
+        $references = Reference::whereIn('id', $ids)->get();
+        $pendientes = $references->where('status', Reference::PENDIENTE);
+
+        // Si ya estaban pagados (recarga de la página), no se vuelven a mandar correos
+        if ($pendientes->isNotEmpty()) {
+            foreach ($pendientes as $reference) {
+                $reference->status = Reference::PAGADO;
+                $reference->save();
+            }
+
+            $valor = $this->tipoDeCambio();
+            $destinatarios = [
+                'asistente@vectiumsureste.com',
+                'recheverria@etecno.com.mx',
+                'jestefani@etecno.com.mx',
+                auth()->user()->email,
+            ];
+
+            foreach ($destinatarios as $email) {
+                try {
+                    Mail::to($email)->send(new OrderShipped($references->all(), $valor));
+                } catch (\Throwable $th) {
+                    report($th);
+                }
+            }
+        }
+
+        session()->forget(['references', 'total', 'currency', 'description']);
+
+        $r = 'succeeded';
+        return view('terminal.bill-pagada', compact('r'));
+    }
+
+    /**
+     * Tipo de cambio FIX de Banxico (serie SF60653). Si no hay token o la
+     * consulta falla, se usa el valor guardado en la moneda base.
+     */
+    private function tipoDeCambio()
+    {
+        $currency = Currency::find(1);
+        $base = $currency ? $currency->mxn : null;
+        $token = config('services.banxico.token');
+
+        if (!$token) {
+            return $base;
+        }
+
+        $fecha = now()->format('Y-m-d');
+
+        return Cache::remember('banxico_fix_' . $fecha, now()->addHours(6), function () use ($token, $base, $fecha) {
+            try {
+                $response = Http::timeout(5)->get(
+                    "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF60653/datos/{$fecha}/{$fecha}/",
+                    ['token' => $token]
+                );
+                $datos = $response->json('bmx.series.0.datos');
+
+                return !empty($datos) ? end($datos)['dato'] : $base;
+            } catch (\Throwable $e) {
+                report($e);
+                return $base;
+            }
+        });
+    }
+
+    public function validateChargeOpenPay(Request $request)
+    {
+        $idOrderOpenPay = $request->query('id');
+        $references = session()->get('references', []);
+
+        if (!$idOrderOpenPay || empty($references)) {
+            return redirect()->route('terminal.reject');
+        }
+
+        try {
+            $openpay = Openpay::getInstance(config('openpay.merchant_id'), config('openpay.private_key'), config('openpay.country_code'));
+            $charge = $openpay->charges->get($idOrderOpenPay);
+        } catch (\Throwable $e) {
+            report($e);
+            return redirect()->route('terminal.reject');
+        }
+
+        $voucher = Voucher::find($charge->serializableData["order_id"] ?? null);
+
+        if ($charge->status !== 'completed' || !$voucher) {
+            return redirect()->route('terminal.reject');
+        }
+
+        foreach ($references as $reference) {
+            $reference = Reference::find($reference->id);
+            if ($reference && $reference->status == Reference::PENDIENTE) {
+                $reference->status = Reference::PAGADO;
+                $reference->save();
+            }
+        }
+        $voucher->id_openpay = $idOrderOpenPay;
+        $voucher->update();
+
+        session()->forget(['references', 'total', 'currency', 'description']);
+
+        $r = 'succeeded';
+        return view('terminal.bill-pagada', compact('r'));
     }
 
 

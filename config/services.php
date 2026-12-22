@@ -35,4 +35,8 @@ return [
         'secret_key' => env('RECAPTCHA_SECRET_KEY'),
     ],
 
+    'banxico' => [
+        'token' => env('BANXICO_TOKEN'),
+    ],
+
 ];

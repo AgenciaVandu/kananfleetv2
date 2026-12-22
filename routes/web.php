@@ -2,20 +2,12 @@
 
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\TerminalController;
-use App\Http\Livewire\Chekout;
-use App\Mail\OrderShipped;
-use App\Models\Currency;
-use App\Models\Order;
-use App\Models\Reference;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Mail;
 
 /*
 |--------------------------------------------------------------------------
@@ -84,9 +76,6 @@ Route::get('/preguntas-frecuentes', function () {
 Route::get('/kananfleet-mobile', function () {
     return view('modulos.k-mobile');
 });
-Route::get('/kananfleet-mobile', function () {
-    return view('modulos.k-mobile');
-});
 
 Route::get('/politica-de-privacidad', function() {
     return view('politica-de-privacidad');
@@ -107,44 +96,7 @@ Route::any('/payment',[TerminalController::class,'payment'])->name('terminal.pay
 Route::post('/updatePassword', [TerminalController::class, 'updatePassword'])->name('user.update.password');
 Route::get('checkout/directChargeOpenpay/responsepayment/', [TerminalController::class, 'validateChargeOpenPay']);
 
-Route::get('/test/{order}/{total}',Chekout::class)->name('test');
-
-Route::get('/gracias-por-tu-pago', function () {
-    $r = $_GET['redirect_status'];
-    $currency_base = Currency::find(1);
-    $conversion = Http::get("https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF60653/datos/".now()->format('Y-m-d')."/".now()->format('Y-m-d')."/?token=570f63e4e5caaa0a8848bcc07e31ba64774bfb9838a9940cba6b5003cb6bcfc8");//SF43784
-    $conversion = json_decode($conversion);
-    $valor = $currency_base->mxn;
-    foreach ($conversion->bmx->series as $valor) {
-        foreach($valor->datos as $dato){
-            $valor = $dato->dato;
-        }
-    }
-    if ($r == 'succeeded') {
-        /* foreach (['asistente@vectiumsureste.com','recheverria@etecno.com.mx','jestefani@etecno.com.mx',auth()->user()->email] as $emails) {
-            Mail::to($emails)->send(new OrderShipped(session()->get('references')));
-        } */
-        foreach (session()->get('references') as $reference) {
-            $reference = Reference::find($reference->id);
-            $reference->status = 2;
-            $reference->update();
-        }
-        try {
-            Mail::to('asistente@vectiumsureste.com')->send(new OrderShipped(session()->get('references'),$valor));
-            Mail::to('recheverria@etecno.com.mx')->send(new OrderShipped(session()->get('references'),$valor));
-            Mail::to('jestefani@etecno.com.mx')->send(new OrderShipped(session()->get('references'),$valor));
-            /* Mail::to('alvarbu@gmail.com')->send(new OrderShipped(session()->get('references'),$valor));
-            Mail::to('marencocode@gmail.com')->send(new OrderShipped(session()->get('references'),$valor)); */
-            Mail::to(auth()->user()->email)->send(new OrderShipped(session()->get('references'),$valor));
-        } catch (\Throwable $th) {
-            return view('terminal.bill-pagada',compact('r'));
-        }
-        return view('terminal.bill-pagada',compact('r'));
-    }else{
-        return redirect()->route('terminal.reject');
-    }
-
-})->name('terminal.aproved');
+Route::get('/gracias-por-tu-pago', [TerminalController::class, 'approved'])->name('terminal.aproved');
 
 Route::get('/error-de-pago', function () {
     return view('terminal.error-de-pago');
@@ -198,18 +150,3 @@ Route::post('/reset-password', function (Request $request) {
                 ? redirect()->route('login')->with('status', __($status))
                 : back()->withErrors(['email' => [__($status)]]);
 })->middleware('guest')->name('password.update');
-
-
-Route::get('/dolar',function(){
-    /* return now()->format('Y-m-d'); */
-    $currency_base = Currency::find(1);
-    $conversion = Http::get("https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF60653/datos/".now()->format('Y-m-d')."/".now()->format('Y-m-d')."/?token=570f63e4e5caaa0a8848bcc07e31ba64774bfb9838a9940cba6b5003cb6bcfc8");//SF43784
-    $conversion = json_decode($conversion);
-    $valor = $currency_base->mxn;
-    foreach ($conversion->bmx->series as $valor) {
-        foreach($valor->datos as $dato){
-            $valor = $dato->dato;
-        }
-    }
-    return $valor;
-});

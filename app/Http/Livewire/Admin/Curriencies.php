@@ -26,17 +26,24 @@ class Curriencies extends Component
     public function render()
     {
         $currency_base = Currency::find(1);
-        $conversion = Http::get("https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF60653/datos/".now()->format('Y-m-d')."/".now()->format('Y-m-d')."/?token=570f63e4e5caaa0a8848bcc07e31ba64774bfb9838a9940cba6b5003cb6bcfc8");//SF43784
-        $conversion = json_decode($conversion);
-        $valor = $currency_base->mxn;
-        foreach ($conversion->bmx->series as $valor) {
-            foreach($valor->datos as $dato){
-                $valor = $dato->dato;
+        $token = config('services.banxico.token');
+
+        if ($currency_base && $token) {
+            $fecha = now()->format('Y-m-d');
+            try {
+                $datos = Http::timeout(5)->get(
+                    "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF60653/datos/{$fecha}/{$fecha}/",
+                    ['token' => $token]
+                )->json('bmx.series.0.datos');
+
+                if (!empty($datos)) {
+                    $currency_base->update(['mxn' => end($datos)['dato']]);
+                }
+            } catch (\Throwable $e) {
+                report($e);
             }
         }
-        $currency_base->update([
-                'mxn' => $valor
-        ]);
+
         return view('livewire.admin.curriencies')->layout('layouts.app');
     }
 }
