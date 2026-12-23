@@ -1,2 +1,45 @@
+# Kananfleet — administraflotilla.com
+# Las páginas públicas están abiertas a buscadores y a asistentes de IA.
+# El panel, el portal de pagos y las cuentas de usuario no se indexan.
+
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /orders
+Disallow: /bill/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /user/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /gracias-por-tu-pago
+Disallow: /error-de-pago
+Disallow: /livewire/
+
+# Asistentes y buscadores de IA (permitidos de forma explícita)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /orders
+Disallow: /bill/
+Disallow: /checkout
+Disallow: /payment
+Disallow: /user/
+Disallow: /login
+Disallow: /livewire/
+
+Sitemap: https://administraflotilla.com/sitemap.xml

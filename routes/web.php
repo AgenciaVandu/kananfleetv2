@@ -150,3 +150,12 @@ Route::post('/reset-password', function (Request $request) {
                 ? redirect()->route('login')->with('status', __($status))
                 : back()->withErrors(['email' => [__($status)]]);
 })->middleware('guest')->name('password.update');
+
+// Mapa del sitio para buscadores (se arma con las páginas de App\Support\Seo)
+Route::get('/sitemap.xml', function () {
+    return response()
+        ->view('sitemap', [
+            'paginas' => \App\Support\Seo::paginas(),
+        ])
+        ->header('Content-Type', 'application/xml; charset=UTF-8');
+})->name('sitemap');

@@ -1,0 +1,138 @@
+# Kananfleet — información completa
+
+> Kananfleet® es un software web y móvil para la administración y gestión de flotillas (TMS) y activos. Sitio oficial: https://administraflotilla.com. Desarrollado por Grupo Etecno, empresa 100% mexicana de Mérida, Yucatán, con más de 15 años de experiencia. Cuenta con una versión certificada por SAP e integrada a SAP Business One.
+
+## Qué es Kananfleet
+
+Kananfleet® es un software web y móvil para la administración y gestión de flotillas (TMS). Está diseñado para ser fácil de usar e implementar, y ayuda a empresas con flota propia —vehículos utilitarios, transporte de carga terrestre, transporte de personal, maquinaria agroindustrial, maquinaria de construcción, entre otros— a:
+
+- Tener control en tiempo real sobre la disponibilidad de sus unidades.
+- Conocer en detalle el costo de operación de cada vehículo o máquina.
+- Medir indicadores de productividad de toda la flotilla desde un solo lugar.
+
+Administra tractocamiones, vehículos automotores y utilitarios, montacargas, grúas, cajas secas, dollys, plataformas, pipas y maquinaria en general.
+
+## Para quién es
+
+Kananfleet puede ayudar a una empresa cuando:
+
+- Su flotilla supera los 20 vehículos (camiones, tractos, rabones, tortons, dollys, remolques u otros).
+- Controla su flota en Excel o en sistemas aislados que no se comunican entre sí.
+- Su equipo invierte demasiado tiempo generando reportes y la información no siempre es exacta.
+- El costo de operación de su flota es elevado y necesita reducirlo.
+- No tiene visibilidad inmediata sobre vehículos disponibles, estatus de unidades, tiempos en taller, repuestos pendientes o rentabilidad por viaje.
+- Tiene un alto índice de unidades descompuestas o reparaciones no programadas.
+- No cuenta con una programación eficiente de viajes, entregas o fletes, o desconoce si cada viaje fue rentable.
+
+Sectores: transporte y logística, comercio (retail, menudeo y mayoreo), industria, alimentos y bebidas, agropecuario y agroindustria, y servicios.
+
+## Resultados reportados
+
+- Reducción de hasta el 30% en costos de operación: mantenimiento, combustible, llantas, repuestos, viajes y pago a operadores.
+- Ahorro de más del 25% en horas-persona dedicadas a llenar archivos de Excel y generar reportes manuales.
+- Disminución de entre el 50% y el 80% en mantenimientos correctivos o no programados.
+- El retorno de inversión depende del tamaño de la flotilla y de los problemas que se resuelvan; los resultados suelen verse en los primeros meses de uso.
+
+## Módulos
+
+### Mantenimiento
+URL: https://administraflotilla.com/mantenimiento
+- Programación de mantenimientos preventivos por componente, sistema o rutina, por distancia recorrida, tiempo u horas.
+- Gestión y seguimiento de órdenes de trabajo por mantenimiento preventivo, correctivo o derivado de una incidencia.
+- Registro de costos asociados y tiempos de cumplimiento.
+- Asignación de aprobadores, responsables, refacciones, mecánicos o talleres externos.
+- Estatus de órdenes de trabajo: programadas, en proceso, con retraso, finalizadas.
+- Cálculo de refacciones requeridas para cumplir el calendario programado.
+- Indicadores de eficiencia, causa raíz y ejercicio presupuestal.
+
+### Hoja de inspección / check list digital
+URL: https://administraflotilla.com/hoja-de-inspeccion
+- Registro digital de salidas y llegadas de los vehículos.
+- Verificación de llantas asignadas al vehículo y de puntos de control (documentación, aditamentos, equipamiento).
+- Verificación de chasis (abolladuras, rayones, golpes).
+- Firmas digitales.
+
+### Llantas y neumáticos
+URL: https://administraflotilla.com/llantas
+- Visualización gráfica de las llantas asignadas a los ejes del vehículo.
+- Semáforo de colores según desgaste y estatus de cada llanta.
+- Alertas para cambio o renovación; configuración del desgaste por milimetraje o porcentaje.
+- Clasificación por estado y ciclo de vida; incidencias con fotografías.
+- Reportes de inversión en llantas, ubicación y estatus.
+
+### Operadores y choferes
+URL: https://administraflotilla.com/operadores
+- Base de datos con información detallada de cada operador.
+- Control de licencias y vencimientos; gestión de documentación.
+- Asignación y desasignación de vehículos o activos.
+- Historial de infracciones de tránsito y de vehículos asignados.
+
+### Panel de disponibilidad
+URL: https://administraflotilla.com/disponibilidad
+- Clasificación de vehículos y activos por empresa, sucursal, proyecto y tipo.
+- Estatus en semáforo de colores: disponible, mantenimiento, incidencia, viaje iniciado, viaje pausado, entre otros.
+- Expediente de cada vehículo con fotografías e información técnica.
+- Asignación de choferes, sucursales y empresas.
+
+### Viajes y Carta Porte
+URL: https://administraflotilla.com/carta-porte
+- Programación de viajes a partir de documentos tipo ingreso o traslado, con estatus de cada viaje.
+- Asignación de vehículo, chofer, ayudante, ruta y puntos de interés, con fechas y horas de salida y llegada.
+- Registro de la carga: términos, seguros, sellos, temperatura en caja fría, viaje nacional o internacional.
+- Control de gastos de viaje (casetas, pernoctas, sueldos, comisiones), vales y caja chica del chofer.
+- Generación de la Carta Porte y su complemento, y del reporte de liquidación con la utilidad de cada viaje.
+
+### Combustible
+URL: https://administraflotilla.com/combustible
+- Rendimiento de combustible por vehículo o activo.
+- Tipos de combustible, valor de la recarga, formas de pago, moneda, odómetro y tickets.
+- Registro web o móvil de recargas con fotografía y geoposición.
+- Inventario de combustible para autoconsumo y despachos.
+
+### Indicadores y reportes
+URL: https://administraflotilla.com/estadisticas
+- Indicadores de comportamiento de la flotilla, ejercicio presupuestal, disponibilidad, eficiencia, viajes y causa raíz de mantenimiento.
+- Reportes programables por día, semana o mes, por vehículo, flotilla, empresa, sucursal o periodo.
+- Exportación a Excel, PDF y otros formatos.
+
+### Kananfleet Mobile
+URL: https://administraflotilla.com/kananfleet-mobile
+App para Android incluida con el sistema. Funciona en línea y sin conexión. Permite:
+- Registrar recargas o despacho de combustible (autoconsumo).
+- Reportar incidencias del vehículo y de llantas.
+- Solicitar órdenes de mantenimiento y consultar su estatus.
+- Ver los viajes asignados y actualizar su estatus (iniciar, pausar, finalizar, solicitar timbrado de la Carta Porte).
+- Registrar evidencia fotográfica y posición georreferenciada de cargas, incidencias, siniestros, paradas y viajes.
+- Obtener reportes de productividad.
+
+## Integraciones
+
+- SAP Business One (SAP B1): addon con integración certificada por SAP a nivel internacional. Intercambia datos de activo fijo, artículos, almacén de llantas y repuestos, centros de costo, cuentas contables, dimensiones financieras, facturas de deudores y proveedores, entre otros. Más información: https://administraflotilla.com/sap
+- GPS de terceros: sincronización automática del kilometraje.
+- Otros ERP: interfaces con ODOO, NetSuite de Oracle, Microsoft Dynamics 365, Microsip, EPICOR, Novasoft, Holded, Softland y otros; el alcance, tiempo y costo se dimensionan por proyecto.
+
+## Implementación
+
+El proceso dura en promedio entre dos y tres meses e incluye configuración del sistema, carga y validación de datos históricos y maestros, capacitación de usuarios clave, pruebas de calidad y un periodo de curva de aprendizaje.
+
+Para una implementación exitosa se recomienda: identificar los problemas a resolver y cuánto cuestan hoy, definir objetivos y métricas a corto plazo, y designar al personal que operará y alimentará el sistema.
+
+## Clientes
+
+Más de 100 clientes y más de 8,000 unidades administradas en Norteamérica, Centroamérica, Sudamérica y el Caribe. Algunos de ellos:
+
+- Transporte y logística: Transcar, Transportes Noroccidental, Transportes Estrada, Freji Transportación Especializada, Global Naval TF, Transportes Platino, Transportes Mokavi.
+- Comercialización: Química Industrial, PetroMayab, Flimsa, Ferrepega, Materiales Vite, Industrias Boris, Alumayab.
+- Alimentos y bebidas: Coca-Cola, Squirt, Naturasol, Fruit2day.
+- Servicios: INMSO, Summit, Materiales Cukulcan, Finvivir, Guatex.
+- Agroindustria: Industrias Kaki, Raiker.
+
+## Contacto
+
+- Demostración personalizada sin costo: https://administraflotilla.com/contacto
+- Correo: info@administraflotilla.com
+- Teléfono y WhatsApp: +52 1 999 200 5672
+- Oficina: Calle 67-a No. 293 int. 1 x 128 y 128-b, Col. Bosques del Poniente, C.P. 97246, Mérida, Yucatán, México.
+- LinkedIn: https://www.linkedin.com/showcase/kananfleet/
+- Facebook: https://www.facebook.com/Kananfleet
+- Instagram: https://www.instagram.com/kananfleet

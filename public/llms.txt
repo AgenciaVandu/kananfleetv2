@@ -1,0 +1,43 @@
+# Kananfleet
+
+> Kananfleet® es un software web y móvil para la administración y gestión de flotillas (TMS) y activos: vehículos utilitarios, transporte de carga y de personal, maquinaria de construcción y agroindustrial. Controla mantenimiento, llantas, combustible, operadores, viajes y Carta Porte desde un solo sistema, e incluye una versión certificada por SAP integrada a SAP Business One. Lo desarrolla Grupo Etecno, empresa mexicana con sede en Mérida, Yucatán, con más de 15 años de experiencia.
+
+Datos clave:
+
+- Para empresas con flota propia, especialmente a partir de 20 unidades, que hoy controlan su operación en Excel o en sistemas aislados.
+- Resultados que reportan sus clientes: hasta 30% menos en costos de operación, más de 25% de ahorro en horas-persona dedicadas a reportes y entre 50% y 80% menos mantenimientos correctivos.
+- Implementación promedio de dos a tres meses (configuración, carga de datos, capacitación, pruebas y curva de aprendizaje).
+- Más de 100 clientes y más de 8,000 unidades administradas en Norteamérica, Centroamérica, Sudamérica y el Caribe.
+- Idioma: español. Mercado principal: México y Latinoamérica.
+- Contacto: info@administraflotilla.com · +52 1 999 200 5672 (teléfono y WhatsApp) · Mérida, Yucatán, México.
+
+## Módulos
+
+- [Mantenimiento](https://administraflotilla.com/mantenimiento): mantenimientos preventivos por distancia, tiempo u horas; órdenes de trabajo, refacciones, mecánicos o talleres externos, costos y causa raíz.
+- [Hoja de inspección / check list digital](https://administraflotilla.com/hoja-de-inspeccion): registro digital de salida y llegada de unidades, llantas, puntos de control, chasis y firmas digitales.
+- [Llantas y neumáticos](https://administraflotilla.com/llantas): llantas por eje, semáforo de desgaste, alertas de cambio, incidencias con foto e inversión en llantas.
+- [Operadores y choferes](https://administraflotilla.com/operadores): expediente, licencias y vencimientos, documentación, infracciones y asignación de vehículos.
+- [Panel de disponibilidad](https://administraflotilla.com/disponibilidad): estatus de cada vehículo o activo (disponible, mantenimiento, incidencia, en viaje) por empresa, sucursal o proyecto.
+- [Viajes y Carta Porte](https://administraflotilla.com/carta-porte): programación de viajes, asignación de unidad y chofer, gastos de viaje, Carta Porte con complemento y liquidación.
+- [Combustible](https://administraflotilla.com/combustible): recargas web o móvil con foto del ticket y ubicación, inventario de autoconsumo y rendimiento por unidad.
+- [Indicadores y reportes](https://administraflotilla.com/estadisticas): disponibilidad, eficiencia, ejercicio presupuestal, viajes y causa raíz; reportes programables.
+- [Kananfleet Mobile](https://administraflotilla.com/kananfleet-mobile): app para Android incluida con el sistema; funciona en línea y sin conexión.
+
+## Integraciones
+
+- [Addon para SAP Business One](https://administraflotilla.com/sap): integración certificada por SAP (activo fijo, artículos, almacén de llantas y repuestos, centros de costo, cuentas contables, facturas de deudores y proveedores, entre otros).
+- GPS de terceros: sincronización automática del kilometraje.
+- Otros ERP (ODOO, NetSuite, Microsoft Dynamics 365, Microsip, EPICOR, Novasoft, Holded, Softland y otros) mediante interfaces que se dimensionan por proyecto.
+
+## Más información
+
+- [Preguntas frecuentes](https://administraflotilla.com/preguntas-frecuentes): qué es un TMS, ahorro, implementación, integraciones y clientes.
+- [Sectores](https://administraflotilla.com/sectores): transporte, comercio, industria, agropecuario y servicios.
+- [Empresa](https://administraflotilla.com/empresa): Grupo Etecno y certificación SAP.
+- [Contacto y demostración sin costo](https://administraflotilla.com/contacto)
+- [Información completa para modelos de lenguaje](https://administraflotilla.com/llms-full.txt)
+
+## Optional
+
+- [Aliados](https://administraflotilla.com/aliados): programa de alianzas y distribuidores.
+- [Política de privacidad](https://administraflotilla.com/politica-de-privacidad)
