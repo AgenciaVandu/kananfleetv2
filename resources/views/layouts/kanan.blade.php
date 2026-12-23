@@ -61,75 +61,7 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-kanan fixed-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="/">
-                <img src="{{ asset('/img/logo-kanan-bco.svg') }}" width="120" alt="">
-            </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav m-auto">
-                    <li class="nav-item active">
-                        <a class="nav-link" href="/">Inicio <span class="sr-only">(current)</span></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/sectores">Sectores</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                            data-toggle="dropdown" aria-expanded="false">
-                            Módulos {{-- <span class="badge badge-light">1</span> --}}
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item source-regular" href="/mantenimiento">Mantenimiento</a>
-                            <a class="dropdown-item source-regular" href="/hoja-de-inspeccion">Hoja de inspección <span class="badge badge-success">Nuevo</span> </a>
-                            <a class="dropdown-item source-regular" href="/llantas">Neumáticos / Llantas</a>
-                            <a class="dropdown-item source-regular" href="/operadores">Choferes / Operadores</a>
-                            <a class="dropdown-item source-regular" href="/disponibilidad">Panel de Disponibilidad</a>
-                            <a class="dropdown-item source-regular" href="/carta-porte">Viajes / Carta Porte</a>
-                            <a class="dropdown-item source-regular" href="/combustible">Combustible</a>
-                            <a class="dropdown-item source-regular" href="/estadisticas">Indicadores de Desempeño y Reportes</a>
-                            <a class="dropdown-item source-regular" href="/kananfleet-mobile">KANANFLEET® MOBILE para Android</a>
-                        </div>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/aliados">Aliados</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/empresa">Empresa</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/contacto">Contacto</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/preguntas-frecuentes">FAQ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/sap" class="navbar-brand">
-                            <img src="/img/icons/sap.svg" width="80" alt="">
-                        </a>
-                    </li>
-
-                </ul>
-                <div class="form-inline my-2 my-lg-0">
-                    <a href="https://www.linkedin.com/showcase/kananfleet/" class="pr-2" target="blank_"
-                        style="color:#fff; font-size: 1.3em">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://www.facebook.com/Kananfleet" target="blank_" style="color:#fff; font-size: 1.3em">
-                        <i class="fab fa-facebook pr-2"></i>
-                    </a>
-                    <a href="https://www.instagram.com/kananfleet" target="blank_" style="color:#fff; font-size: 1.3em">
-                        <i class="fab fa-instagram pr-3"></i>
-                    </a>
-                    <a href="/contacto" class="btn btn-secondary btn-sm source-semibold">SOLICITAR DEMO</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    @include('partials.navegacion')
     @yield('contenido')
     <footer>
         <div class="container">
@@ -204,6 +136,12 @@
                             </li>
                             <li class="source-regular" style="font-size: 1em;">
                                 <a href="/contacto" style="color: #fff; text-decoration: none;">Contacto</a>
+                            </li>
+                            <li class="source-regular" style="font-size: 1em;">
+                                <a href="/aliados" style="color: #fff; text-decoration: none;">Aliados</a>
+                            </li>
+                            <li class="source-regular" style="font-size: 1em;">
+                                <a href="/preguntas-frecuentes" style="color: #fff; text-decoration: none;">Preguntas frecuentes</a>
                             </li>
                         </div>
                         <div class="col-12 pt-3 ">
